@@ -62,3 +62,4 @@ input { font: 400 1.1rem "Overlock", sans-serif; padding: .4em .6em; border: 2px
   #panel { min-height: 0; }
   .who text { font-size: 24px; }
 }
+.quiet { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

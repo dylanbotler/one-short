@@ -69,7 +69,7 @@ function start(key, byBot, then) {
   $('pull').hidden = bot;
   $('doors').replaceChildren();
   words(bot ? [['', 'The bot who made this page has your rope. Watch the blue line.']]
-    : [['', 'Pull when the ring closes on your blue 4. Space bar, the button, or tap the room.']]);
+    : [['', 'Pull when the ring closes on your blue 4, or when you hear the gap. Space bar, the button, or tap the room.']]);
   chart.load(stage.rows);
   scrolled = 0;
   cued = null;
@@ -99,6 +99,7 @@ function stop() {
   play.classList.remove('ringing');
   $('sheet').hidden = $('stand').hidden = $('pull').hidden = true;
   tower.say(1, '');
+  $('calls').textContent = '';
   tower.rest();
 }
 
@@ -117,6 +118,7 @@ function tick() {
   while (calls.length && now >= calls[0][0]()) {
     const [, who, text] = calls.shift();
     tower.say(who, text, 1500);
+    if (who === 5) $('calls').textContent = `Marian: ${text}`; // before that, the bells say it themselves
   }
   if (band.finished(now)) {
     const tally = band.tally(), own = band.own;
@@ -221,7 +223,11 @@ function page(lines, list) {
 }
 
 function strip(own) {
-  const svg = el('svg', { class: 'strip', viewBox: '0 0 620 84', role: 'img', 'aria-label': 'Each of your blows in order: above the band is early, below it is late.' });
+  const count = f => own.filter(f).length;
+  const told = [[count(b => b.t !== null && Math.abs(b.off) < 0.5), 'in place'], [count(b => b.t !== null && b.off <= -0.5), 'early'],
+    [count(b => b.t !== null && b.off >= 0.5), 'late'], [count(b => b.t === null), 'missed']]
+    .filter(([n]) => n).map(p => p.join(' ')).join(', ');
+  const svg = el('svg', { class: 'strip', viewBox: '0 0 620 84', role: 'img', 'aria-label': `Your ${own.length} blows: ${told}.` });
   el('rect', { x: 44, y: 24, width: 572, height: 36, rx: 5, fill: '#e6e8d3' }, svg);
   el('text', { x: 0, y: 18 }, svg, 'early');
   el('text', { x: 0, y: 76 }, svg, 'late');

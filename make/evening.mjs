@@ -9,6 +9,14 @@ page.on('pageerror', e => { errors++; console.log('ERROR', e.message); });
 page.on('console', m => { if (m.type() === 'error') { errors++; console.log('CONSOLE', m.text()); } });
 const shot = async () => page.screenshot({ path: `${out}/ev-${w}-${String(++n).padStart(2, '0')}.png`, fullPage: true });
 await page.goto(url);
+const told = [];
+await page.exposeFunction('told', t => { told.push(t); console.log('   TOLD', t); });
+await page.evaluate(() => {
+  new MutationObserver(() => { const t = document.querySelector('#calls').textContent; if (t) window.told(t); })
+    .observe(document.querySelector('#calls'), { childList: true });
+  new MutationObserver(() => { const s = document.querySelector('#words .strip'); if (s) window.told(s.getAttribute('aria-label')); })
+    .observe(document.querySelector('#words'), { childList: true });
+});
 await page.evaluate(jitter => {
   let aim = null, off = 0;
   const loop = () => {
@@ -51,6 +59,10 @@ while (Date.now() - t0 < 720000) {
     if (go) await page.getByRole('button', { name: go, exact: true }).click();
   }
   await page.waitForTimeout(400);
+}
+for (const [what, n] of [['Go, plain hunting!', 2], ['Go, Plain Bob Minor!', 1], ["That's all!", 3], ['Stand!', 4], ['blows: ', 4]]) {
+  const got = told.filter(t => t.includes(what)).length;
+  if (got !== n) { errors++; console.log('ERROR', what, 'told', got, 'times, not', n); }
 }
 console.log('EVENING OVER,', errors, 'errors');
 await browser.close();
