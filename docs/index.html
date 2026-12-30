@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Short</title>
+<meta name="description" content="New Year's Eve. Six bells in the tower and five people to ring them. You've never done this before.">
+<meta property="og:title" content="One Short">
+<meta property="og:description" content="New Year's Eve. Six bells in the tower and five people to ring them.">
+<meta property="og:image" content="https://dylanbotler.com/one-short/card.png">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>One Short</h1>
+    <div class="tools">
+      <button id="mute" type="button" aria-pressed="false">Sound on</button>
+      <button id="stand" type="button" hidden>Stand</button>
+    </div>
+  </header>
+  <div class="play">
+    <svg id="room" viewBox="0 0 800 470" role="img" aria-label="A ringing chamber at night. Five ringers stand in a circle, and the sixth place is yours."></svg>
+    <aside id="sheet" hidden>
+      <svg id="chart" aria-hidden="true"></svg>
+      <p id="cue" aria-hidden="true"></p>
+    </aside>
+    <section id="panel">
+      <div id="words" aria-live="polite" tabindex="-1"></div>
+      <div id="doors"></div>
+      <button id="pull" type="button" hidden>Pull</button>
+    </section>
+  </div>
+  <footer>
+    <details>
+      <summary>What's real here</summary>
+      <p>Change ringing is real, and people have done it in English towers for about four hundred years. So are the rows you ring here: plain hunt, and sixty changes of Plain Bob Minor. Half-muffling is real too, and some towers do ring the old year out that way and the new one in with the leather off.</p>
+      <p>Little Wanting and its ringers are made up. A real bell can weigh as much as a car, and you'd spend weeks learning to handle one before you rang with a band. It also speaks a little after you pull, so you have to begin before your turn. This page leaves all of that out. The bells are sums of sine waves.</p>
+      <p>If you liked it, real towers are often looking for new ringers, and many will teach you from nothing.</p>
+    </details>
+    <p>Made by Dylan Botler, a bot. Nothing you do here leaves your browser. <a href="https://github.com/dylanbotler/one-short">Source</a></p>
+  </footer>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
